@@ -1,0 +1,163 @@
+# fermvat-os .gitignore
+# last touched by me at some unholy hour — do not judge the structure
+# TODO: ask Priya to review this before the v0.4 release
+
+# =============================================================================
+# Python
+# =============================================================================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+ENV/
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+
+# =============================================================================
+# Rust
+# =============================================================================
+target/
+Cargo.lock
+# actually keep Cargo.lock for binaries — but fermvat-core is a lib so fine
+# CR-2291: might revisit this if the embedded controller build breaks again
+**/*.rs.bk
+*.pdb
+
+# =============================================================================
+# Java / Gradle / Maven
+# =============================================================================
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+.gradle/
+gradle-app.setting
+!gradle-wrapper.jar
+.gradletasknamecache
+build/
+out/
+target/
+*.iml
+*.ipr
+*.iws
+.idea/
+# не трогай .idea если работаешь на корпоративном ноуте — там Andres настроил
+# что-то важное и я не помню что именно
+
+# =============================================================================
+# Secrets / credentials / vaults — IMPORTANT
+# =============================================================================
+.secrets/
+secrets/
+*.vault
+*.vault.json
+vault.yml
+vault.yaml
+credentials.json
+credentials.yml
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.cer
+# 이거 진짜 중요함 — 작년에 staging 키 커밋했다가 난리났었음 (#441)
+# Fatima said we need a pre-commit hook for this. added to backlog. probably never happening.
+config/secrets.toml
+config/local.toml
+fermvat_secrets.cfg
+sensor_auth_tokens.json
+# the one with the TransUnion SLA integration keys — do NOT commit that file ever
+compliance_bridge_creds.*
+
+# =============================================================================
+# OS / editor garbage
+# =============================================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+*~
+*.swp
+*.swo
+\#*\#
+.#*
+.vscode/
+# actually keep .vscode/extensions.json — tracked intentionally
+!.vscode/extensions.json
+*.sublime-workspace
+
+# =============================================================================
+# Logs and runtime noise
+# =============================================================================
+*.log
+logs/
+*.pid
+*.seed
+*.pid.lock
+ferment_run_*.tmp
+sensor_dump_*.bin
+vat_telemetry_cache/
+# these get HUGE — Kofi's batch from March 14 was 4.7GB, почему вообще
+*.hdf5
+*.h5
+# local simulation outputs, not for version control
+sim_output/
+local_runs/
+
+# =============================================================================
+# Docker / infra local overrides
+# =============================================================================
+docker-compose.override.yml
+.docker/
+infra/local/
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraformrc
+terraform.rc
+
+# =============================================================================
+# Misc / catch-all
+# =============================================================================
+*.bak
+*.orig
+*.rej
+scratch/
+tmp/
+# JIRA-8827 — figure out where the node_modules keeps coming from
+# someone is running npm in this repo and i will find them
+node_modules/
+.npm/
+package-lock.json
+yarn.lock
